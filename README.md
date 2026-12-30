@@ -14,7 +14,7 @@ Un inicio para Android TV con aire de escritorio Hyprland: violeta, carbón y me
 
 ## Qué hace
 
-- **Inicio**: reloj, clima, tus apps favoritas (hasta 16), biblioteca, RAM y disco reales.
+- **Inicio**: reloj, clima, tus apps favoritas (hasta 16), biblioteca, RAM (con limpieza en un toque de procesos en segundo plano) y disco reales.
 - **Spotify**: canción actual, anterior, pausa y siguiente (necesita que actives el acceso a notificaciones en el TV; no las lee ni las guarda).
 - **Salvapantallas**: tu ilustración con hora, fecha, clima y música.
 - **Panel de la rueda** (experimental): al oprimir el botón de ajustes del control aparece un panel sobre cualquier app; una segunda pulsación abre los Ajustes de Android.
@@ -33,7 +33,7 @@ Un stick de 2 GB va justo. [CleanYourTV](https://github.com/Gathin23/cleanyourtv
 
 ### 2. Compila e instala HYPRTV
 
-Necesitas JDK 17, Android SDK (platform 34, build-tools 34.0.0, platform-tools), [bun](https://bun.sh), python3 y la depuración USB/red activada en el TV.
+Necesitas JDK 17, Android SDK (platform 34, build-tools 34.0.0, platform-tools), python3 y la depuración USB/red activada en el TV (`rsvg-convert` e `imagemagick` son opcionales si usas logos `.svg` propios en `private/`).
 
 ```bash
 git clone https://github.com/JaredBautist/HYPRTV.git && cd HYPRTV
@@ -74,7 +74,7 @@ cd web && npm test           # lógica de la interfaz
 tests/install_test.sh        # protección del inicio y restauración
 ```
 
-`web/` es la interfaz (HTML, CSS y JS sin frameworks) y `android/` el anfitrión en Java. La app usa `INTERNET` solo para el clima ([Open-Meteo](https://open-meteo.com), CC BY 4.0); el WebView no sale a la red.
+`android/` dibuja toda la interfaz en vistas y `Canvas` nativos de Android (`0` WebView) con la fuente variable Outfit para ahorrar ~160 MB de RAM en equipos de 2 GB; `web/` conserva el prototipo de referencia y sus pruebas en navegador. La app usa `INTERNET` solo para el clima ([Open-Meteo](https://open-meteo.com), CC BY 4.0).
 
 ## Créditos y licencia
 

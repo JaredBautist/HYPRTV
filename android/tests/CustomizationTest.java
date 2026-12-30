@@ -11,6 +11,11 @@ public final class CustomizationTest {
         check(reading.ageState(now + 7200).equals("stale"));
         check(reading.ageState(now + 25000).equals("unavailable"));
         check(reading.ageState(now - 900).equals("unavailable"));
+        long refreshMs = 30 * 60 * 1000L;
+        check(reading.nextRefreshDelayMs(now + 600, refreshMs) == 20 * 60 * 1000L);
+        check(reading.nextRefreshDelayMs(now + 1800, refreshMs) == 0L);
+        check(reading.nextRefreshDelayMs(now - 15, refreshMs) == refreshMs);
+        check(reading.nextRefreshDelayMs(now - 900, refreshMs) == 0L);
         boolean rejected = false;
         try { new WeatherReading(Double.NaN, 2, true, now); } catch (IllegalArgumentException expected) { rejected = true; }
         check(rejected);

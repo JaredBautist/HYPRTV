@@ -36,4 +36,11 @@ public final class WeatherReading {
         if (age < -FUTURE_TOLERANCE_SECONDS || age > MAX_CACHE_SECONDS) return "unavailable";
         return age > FRESH_SECONDS ? "stale" : "ready";
     }
+    public long nextRefreshDelayMs(long nowSeconds, long refreshMs) {
+        long ageSeconds = nowSeconds - observedAt;
+        if (ageSeconds < -FUTURE_TOLERANCE_SECONDS) return 0;
+        if (ageSeconds < 0) return refreshMs;
+        long remainingMs = refreshMs - ageSeconds * 1000L;
+        return remainingMs > 0 ? remainingMs : 0;
+    }
 }

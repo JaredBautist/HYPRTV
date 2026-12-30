@@ -34,7 +34,11 @@ public final class RemoteSettingsService extends AccessibilityService implements
     }
     @Override public void close() {
         if (panel == null) return;
-        getSystemService(WindowManager.class).removeView(panel); panel = null;
+        WheelPanel closing = panel;
+        panel = null;
+        try { getSystemService(WindowManager.class).removeViewImmediate(closing); }
+        catch (RuntimeException ignored) { }
+        closing.release();
     }
     @Override public void home() { close(); performGlobalAction(GLOBAL_ACTION_HOME); }
     @Override public void library() { start(new Intent(this, PreviewActivity.class).putExtra("openLibrary", true)); }

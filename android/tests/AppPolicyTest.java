@@ -9,7 +9,12 @@ public final class AppPolicyTest {
         require(!AppPolicy.allowed("com.vendor.tools", ".FactoryMenu"), "Factory activity allowed");
         require(AppPolicy.rank("com.disney.disneyplus") < AppPolicy.rank("com.netflix.ninja"), "Favorite order changed");
         require(AppPolicy.rank("com.google.android.youtube.tv") < AppPolicy.rank("com.android.mgstv"), "Library should follow favorites");
-        System.out.println("AppPolicy: all package safety and ordering cases passed");
+        require(AppPolicy.cleanableBackground("com.netflix.ninja", false), "Netflix should be cleanable");
+        require(AppPolicy.cleanableBackground("com.spotify.tv.android", false), "Paused Spotify should be cleanable");
+        require(!AppPolicy.cleanableBackground("com.spotify.tv.android", true), "Playing Spotify must not be killed");
+        for (String core : new String[]{"android", "local.hyprtv.preview", "com.gathin.tvhome", "com.android.systemui", "com.google.android.gms", "com.droidlogic.tv.settings", "com.google.android.inputmethod.latin", "com.mft.rcupair"})
+            require(!AppPolicy.cleanableBackground(core, false), "Protected package marked cleanable: " + core);
+        System.out.println("AppPolicy: all package safety, ordering and RAM cleaner cases passed");
     }
     private static void require(boolean condition, String message) { if (!condition) throw new AssertionError(message); }
 }

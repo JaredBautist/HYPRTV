@@ -47,6 +47,12 @@ final class SpotifySession {
     private static boolean playing(PlaybackState state) {
         return state != null && state.getState() == PlaybackState.STATE_PLAYING;
     }
+    boolean isPlaying() {
+        try {
+            MediaController session = current();
+            return session != null && playing(session.getPlaybackState());
+        } catch (SecurityException denied) { return false; }
+    }
     /** Returns a bounded DTO; denied media access is an explicit idle state, not an exception. */
     JSONObject snapshot() throws JSONException {
         MediaController session = null; boolean access = true;

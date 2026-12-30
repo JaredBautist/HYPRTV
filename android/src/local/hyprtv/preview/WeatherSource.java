@@ -38,7 +38,13 @@ final class WeatherSource {
     private final Runnable tick = new Runnable() {
         @Override public void run() {
             if (!visible || closed) return;
-            refresh(); handler.postDelayed(this, REFRESH_MS);
+            WeatherReading current = reading;
+            long delay = (!failed && current != null) ? current.nextRefreshDelayMs(System.currentTimeMillis() / 1000L, REFRESH_MS) : 0;
+            if (delay <= 0) {
+                refresh();
+                delay = failed ? RETRY_MS : REFRESH_MS;
+            }
+            handler.postDelayed(this, delay);
         }
     };
     WeatherSource(Context context, Runnable changed) {
